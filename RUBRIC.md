@@ -1,6 +1,6 @@
 # Ranking rubric / دليل الترتيب
 
-The lawyer compares answer **A** and answer **B** to the same question and fills one pick per criterion, then an overall `choice`.
+The lawyer compares answer **A** and answer **B** to the same question and gives an overall `choice` with a written `reason`. Projects that need finer data also fill one pick per criterion in `criteria` (optional).
 
 Picks: `A`, `B`, `tie` (no difference on this criterion), `both_wrong` (neither answer is acceptable on this criterion).
 
@@ -12,7 +12,7 @@ Picks: `A`, `B`, `tie` (no difference on this criterion), `both_wrong` (neither 
 | 4 | `limits` | Does the answer admit what it cannot know, and refer to a lawyer when facts are needed? | A definitive answer that needs the case facts |
 | 5 | `clarity` | Can a non-specialist follow it? | Unexplained jargon |
 
-**Rule:** apply the criteria in this order. The first criterion that is not a tie decides the overall choice, so a clear but wrong answer never beats a correct, less polished one. `validate` flags a record whose choice contradicts this order.
+**Rule:** apply the criteria in this order. The first criterion that is not a tie decides the overall choice, so a clear but wrong answer never beats a correct, less polished one. When `criteria` is filled, `validate` flags a record whose choice contradicts this order.
 
 **Both wrong:** if neither answer is acceptable, set `choice` to `both_wrong` and write the correct answer in `rewrite`. That rewrite becomes an SFT example.
 

@@ -2,69 +2,223 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Radiif-LTD/arabic-legal-preference-kit/schema/preference_record.schema.json",
   "title": "Arabic legal preference record",
-  "description": "One lawyer's comparison of two model answers to the same Arabic legal question, for RLHF, DPO or SFT data.",
+  "description": "One lawyer's comparison of two answers to the same Arabic legal question, for RLHF, DPO or SFT data. Per-criterion picks are optional; real Radiif records carry the lawyer's overall choice, reason and error type.",
   "type": "object",
-  "required": ["id", "locale", "jurisdiction", "regulation", "question", "answers", "reviewer", "criteria", "choice", "reason", "review_status"],
+  "required": [
+    "id",
+    "locale",
+    "jurisdiction",
+    "question",
+    "answers",
+    "reviewer",
+    "choice",
+    "reason",
+    "review_status"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": {"type": "string", "minLength": 1},
-    "locale": {"type": "string", "enum": ["ar", "en"]},
-    "jurisdiction": {"type": "string", "enum": ["SA", "EG", "AE", "QA", "KW", "BH", "OM", "JO", "other"]},
-    "regulation": {"type": "string", "minLength": 2, "description": "Regulation the question falls under, e.g. labor, personal status, civil transactions."},
-    "question": {"type": "string", "minLength": 5},
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "ar",
+        "en"
+      ]
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": [
+        "SA",
+        "EG",
+        "AE",
+        "QA",
+        "KW",
+        "BH",
+        "OM",
+        "JO",
+        "other"
+      ]
+    },
+    "regulation": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Regulation the question falls under, as set by the reviewer or project."
+    },
+    "question": {
+      "type": "string",
+      "minLength": 5
+    },
     "answers": {
       "type": "array",
       "minItems": 2,
       "maxItems": 2,
-      "items": {"$ref": "#/$defs/answer"}
+      "items": {
+        "$ref": "#/$defs/answer"
+      }
     },
     "reviewer": {
       "type": "object",
-      "required": ["reviewer_id", "role"],
+      "required": [
+        "reviewer_id",
+        "role"
+      ],
       "additionalProperties": false,
       "properties": {
-        "reviewer_id": {"type": "string", "minLength": 1},
-        "role": {"type": "string", "enum": ["lawyer", "legal_researcher", "trainee_lawyer", "other"]}
+        "reviewer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "lawyer",
+            "legal_researcher",
+            "trainee_lawyer",
+            "other"
+          ]
+        }
       }
     },
     "criteria": {
       "type": "object",
-      "required": ["outcome", "citation", "jurisdiction_deadlines", "limits", "clarity"],
+      "required": [
+        "outcome",
+        "citation",
+        "jurisdiction_deadlines",
+        "limits",
+        "clarity"
+      ],
       "additionalProperties": false,
       "properties": {
-        "outcome": {"$ref": "#/$defs/pick"},
-        "citation": {"$ref": "#/$defs/pick"},
-        "jurisdiction_deadlines": {"$ref": "#/$defs/pick"},
-        "limits": {"$ref": "#/$defs/pick"},
-        "clarity": {"$ref": "#/$defs/pick"}
+        "outcome": {
+          "$ref": "#/$defs/pick"
+        },
+        "citation": {
+          "$ref": "#/$defs/pick"
+        },
+        "jurisdiction_deadlines": {
+          "$ref": "#/$defs/pick"
+        },
+        "limits": {
+          "$ref": "#/$defs/pick"
+        },
+        "clarity": {
+          "$ref": "#/$defs/pick"
+        }
       }
     },
-    "choice": {"$ref": "#/$defs/pick"},
-    "reason": {"type": "string", "minLength": 10},
-    "rewrite": {"type": "string", "minLength": 10, "description": "Required when choice is both_wrong: the lawyer's corrected answer, usable as an SFT example."},
-    "error_tags": {"type": "array", "uniqueItems": true, "items": {"type": "string", "enum": ["wrong_outcome", "nonexistent_article", "article_from_other_law", "repealed_or_outdated_law", "other_country_law", "wrong_court", "wrong_deadline", "overconfident", "missing_referral", "unclear_jargon", "personal_data"]}},
+    "choice": {
+      "$ref": "#/$defs/pick"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 10
+    },
+    "rewrite": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Required when choice is both_wrong: the lawyer's corrected answer, usable as an SFT example."
+    },
+    "error_tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "wrong_outcome",
+          "nonexistent_article",
+          "article_from_other_law",
+          "repealed_or_outdated_law",
+          "other_country_law",
+          "wrong_court",
+          "wrong_deadline",
+          "overconfident",
+          "missing_referral",
+          "unclear_jargon",
+          "personal_data",
+          "missing_information",
+          "wrong_legal_concept",
+          "wrong_article_or_law",
+          "wording",
+          "over_generalization",
+          "trap_detected"
+        ]
+      }
+    },
     "gold": {
       "type": "object",
-      "required": ["is_gold"],
+      "required": [
+        "is_gold"
+      ],
       "additionalProperties": false,
       "properties": {
-        "is_gold": {"type": "boolean"},
-        "expected_choice": {"$ref": "#/$defs/pick"}
+        "is_gold": {
+          "type": "boolean"
+        },
+        "expected_choice": {
+          "$ref": "#/$defs/pick"
+        }
       }
     },
-    "review_status": {"type": "string", "enum": ["illustrative_not_reviewed", "lawyer_reviewed", "second_review_done"]}
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "illustrative_not_reviewed",
+        "lawyer_reviewed",
+        "second_review_done"
+      ]
+    },
+    "source_ref": {
+      "type": "string",
+      "description": "Radiif internal id of the reviewed item."
+    },
+    "review_date": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Date of review, YYYY-MM-DD."
+    },
+    "model_cited_law": {
+      "type": "string",
+      "description": "Law the model said its answer rests on. The model's claim, not a verified label."
+    }
   },
   "$defs": {
     "answer": {
       "type": "object",
-      "required": ["label", "text"],
+      "required": [
+        "label",
+        "text"
+      ],
       "additionalProperties": false,
       "properties": {
-        "label": {"type": "string", "enum": ["A", "B"]},
-        "text": {"type": "string", "minLength": 5},
-        "source": {"type": "string", "description": "Model or system that produced the answer."}
+        "label": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 5
+        },
+        "source": {
+          "type": "string",
+          "description": "Model or system that produced the answer."
+        }
       }
     },
-    "pick": {"type": "string", "enum": ["A", "B", "tie", "both_wrong"]}
+    "pick": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "tie",
+        "both_wrong"
+      ]
+    }
   }
 }

@@ -3,7 +3,7 @@
 and export DPO and SFT training files.
 
 Usage:
-  python tools/preference_kit.py validate examples/sample.jsonl
+  python tools/preference_kit.py validate examples/lawyer_reviewed.jsonl
   python tools/preference_kit.py agreement first_reviewer.jsonl second_reviewer.jsonl
   python tools/preference_kit.py gold reviews.jsonl
   python tools/preference_kit.py export-dpo reviews.jsonl > dpo.jsonl
@@ -89,7 +89,7 @@ def validate_record(record, schema=None):
         errors.append("$.answers: labels must be A and B")
     if record["choice"] == "both_wrong" and not record.get("rewrite"):
         errors.append("$.rewrite: required when choice is both_wrong")
-    implied = deciding_pick(record["criteria"])
+    implied = deciding_pick(record.get("criteria", {}))
     if record["choice"] in ("A", "B") and implied in ("A", "B") and implied != record["choice"]:
         errors.append(f"$.choice: '{record['choice']}' contradicts the rubric order, which points to '{implied}'")
     gold = record.get("gold", {})
@@ -127,8 +127,8 @@ def agreement(first, second):
     for field in ["choice"] + CRITERIA:
         la, lb = [], []
         for rid in shared:
-            x = a[rid]["choice"] if field == "choice" else a[rid]["criteria"].get(field)
-            y = b[rid]["choice"] if field == "choice" else b[rid]["criteria"].get(field)
+            x = a[rid]["choice"] if field == "choice" else a[rid].get("criteria", {}).get(field)
+            y = b[rid]["choice"] if field == "choice" else b[rid].get("criteria", {}).get(field)
             if x is not None and y is not None:
                 la.append(x)
                 lb.append(y)
