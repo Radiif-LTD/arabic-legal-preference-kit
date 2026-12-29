@@ -16,7 +16,7 @@ def by_id(rid):
 
 class PreferenceKitTest(unittest.TestCase):
     def test_lawyer_reviewed_records_are_valid(self):
-        self.assertEqual(len(RECORDS), 8)
+        self.assertEqual(len(RECORDS), 28)
         for _, rec in RECORDS:
             self.assertEqual(pk.validate_record(rec), [], rec["id"])
             self.assertEqual(rec["review_status"], "lawyer_reviewed")
@@ -43,16 +43,19 @@ class PreferenceKitTest(unittest.TestCase):
         second = copy.deepcopy(RECORDS)
         second[0][1]["choice"] = "A"
         result = pk.agreement(RECORDS, second)
-        self.assertEqual(result["shared_records"], 8)
-        self.assertAlmostEqual(result["fields"]["choice"]["percent_agreement"], 0.875, places=3)
+        self.assertEqual(result["shared_records"], 28)
+        self.assertAlmostEqual(result["fields"]["choice"]["percent_agreement"], round(27 / 28, 3), places=3)
         self.assertEqual(pk.cohen_kappa(["A", "B"], ["A", "B"]), 1.0)
 
     def test_gold_scores(self):
-        self.assertEqual(pk.gold_scores(RECORDS), {"R1": {"gold_items": 2, "correct": 2, "accuracy": 1.0}})
+        self.assertEqual(pk.gold_scores(RECORDS), {
+            "R1": {"gold_items": 4, "correct": 4, "accuracy": 1.0},
+            "R2": {"gold_items": 2, "correct": 2, "accuracy": 1.0},
+        })
 
     def test_exports(self):
         dpo = pk.export_dpo(RECORDS)
-        self.assertEqual(len(dpo), 6)  # the 2 gold trap items are left out
+        self.assertEqual(len(dpo), 22)  # the 6 gold trap items are left out
         self.assertTrue(all(d["chosen"] != d["rejected"] for d in dpo))
         self.assertEqual(pk.export_sft(RECORDS), [])
 
