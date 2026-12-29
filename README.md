@@ -48,7 +48,7 @@ A general annotator tends to prefer the longer, more fluent answer. In law, a fl
 - [Saudi legal AI training data](https://radiif.com/en/blog/saudi-legal-ai-training-data)
 - [Arabic LLM evaluation service](https://radiif.com/services/arabic-llm-evaluation?lang=en)
 - [Arabic data review service](https://radiif.com/services/arabic-data-review?lang=en)
-- [Radiif as a boutique Arabic data partner](https://radiif.com/en/arabic-data-partner)
+- [Radiif as a boutique Arabic data partner](https://radiif.com/arabic-data-partner?lang=en)
 
 ## More from Radiif
 
